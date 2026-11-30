@@ -18,6 +18,7 @@ export type Service = {
   features: { title: string; body: string }[];
   steps: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
+  related?: { href: string; text: string }[];
 };
 
 export const services: Service[] = [
@@ -96,6 +97,12 @@ export const services: Service[] = [
       {
         q: "Will the pages make claims about case results?",
         a: "No. We describe the practice in plain language. We do not add testimonials, verdicts, or promises about outcomes. The firm reviews the words before they are published.",
+      },
+    ],
+    related: [
+      {
+        href: "/blog/practice-area-page-questions",
+        text: "How to write a practice-area page that answers the questions people actually have",
       },
     ],
   },
@@ -184,6 +191,16 @@ export const services: Service[] = [
         a: "Site edits and listing updates stop when you cancel. The plan is month to month. The domain and the Google listing stay with the firm.",
       },
     ],
+    related: [
+      {
+        href: "/blog/google-business-profile-small-firm",
+        text: "Setting up or cleaning up a Google Business Profile for a small firm",
+      },
+      {
+        href: "/blog/practice-area-page-questions",
+        text: "How to write a practice-area page that answers the questions people actually have",
+      },
+    ],
   },
   {
     slug: "review-funnel",
@@ -260,6 +277,12 @@ export const services: Service[] = [
       {
         q: "Do you write fake reviews?",
         a: "No. We do not write reviews, buy them, or ask staff to post as clients. The request goes to the client, and the client decides.",
+      },
+    ],
+    related: [
+      {
+        href: "/blog/google-business-profile-small-firm",
+        text: "Setting up or cleaning up a Google Business Profile for a small firm",
       },
     ],
   },
