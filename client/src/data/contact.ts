@@ -3,8 +3,10 @@ import { CONTACT_EMAIL } from "@/data/site";
 export { CONTACT_EMAIL };
 
 /**
- * Contact wiring, shared by the contact section and the chat widget so both
- * always post to the same place.
+ * Contact wiring for the site forms and the on-site question chat.
+ *
+ * None of these ask for a phone number or for text-message consent. SMS
+ * opt-in is collected only by the GoHighLevel chat widget in index.html.
  *
  * FORMSPREE_ID is the hashid from the form's endpoint in the Formspree
  * dashboard (https://formspree.io/f/<id>). Change it here and both surfaces
@@ -19,8 +21,8 @@ export const FORMSPREE_ID = "xjyvbngq";
 
 export const FORMSPREE_ENDPOINT = `https://formspree.io/f/${FORMSPREE_ID}`;
 
-/** The questions, asked identically by the form and the chat widget. The
- *  `name` values are the field names that arrive in the email. */
+/** Questions asked by the on-site chat. No phone number and no text consent.
+ *  The `name` values are the field names that arrive in the email. */
 export const questions = [
   {
     name: "name",
@@ -37,14 +39,6 @@ export const questions = [
     type: "email",
     required: true,
     ask: "Thanks{first}. What email should we reply to?",
-  },
-  {
-    name: "phone",
-    label: "Phone",
-    placeholder: "(555) 123-4567",
-    type: "tel",
-    required: false,
-    ask: "A phone number, if you'd rather we call? You can skip this.",
   },
   {
     name: "business",

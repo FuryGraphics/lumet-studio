@@ -71,8 +71,7 @@ export default function Book() {
           </h1>
           <p className="lc-body mt-6 text-base md:text-xl text-[#525252]">
             We'll be in touch within one business day to confirm a time that
-            works. Keep an eye on your inbox, and your phone if you left a
-            number.
+            works. Keep an eye on your inbox.
           </p>
           <p className="lc-body mt-6 text-sm text-[#737373]">
             Anything to add before then? Email{" "}
@@ -161,24 +160,6 @@ export default function Book() {
                 <ValidationError field="name" errors={state.errors} className="mt-2 text-sm text-red-600" />
               </div>
               <div className={cell}>
-                <label htmlFor="b-phone" className={label}>
-                  PHONE *
-                </label>
-                <input
-                  id="b-phone"
-                  name="phone"
-                  type="tel"
-                  required
-                  autoComplete="tel"
-                  className={input}
-                  placeholder="(555) 123-4567"
-                />
-                <ValidationError field="phone" errors={state.errors} className="mt-2 text-sm text-red-600" />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2">
-              <div className={`${cell} sm:border-r`}>
                 <label htmlFor="b-email" className={label}>
                   EMAIL *
                 </label>
@@ -193,18 +174,19 @@ export default function Book() {
                 />
                 <ValidationError field="email" errors={state.errors} className="mt-2 text-sm text-red-600" />
               </div>
-              <div className={cell}>
-                <label htmlFor="b-business" className={label}>
-                  FIRM NAME
-                </label>
-                <input
-                  id="b-business"
-                  name="business"
-                  autoComplete="organization"
-                  className={input}
-                  placeholder="Example Law, LLC"
-                />
-              </div>
+            </div>
+
+            <div className={cell}>
+              <label htmlFor="b-business" className={label}>
+                FIRM NAME
+              </label>
+              <input
+                id="b-business"
+                name="business"
+                autoComplete="organization"
+                className={input}
+                placeholder="Example Law, LLC"
+              />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2">

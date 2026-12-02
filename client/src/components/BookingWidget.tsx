@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 
 /**
- * BookingWidget - the booking form people fill in to start. It is an embedded
- * iframe from our scheduling platform, not a form we host.
+ * BookingWidget - an embedded scheduler. Nothing on the site mounts it.
+ * The embed asks for a phone number and a consent checkbox, and text opt-in
+ * on this site is only the chat widget in index.html.
+ * It is an iframe from the scheduling platform, not a form we host.
  *
  * The embed script posts height updates addressed to the iframe's id, so the
  * id has to stay exactly the one the widget was generated with.
