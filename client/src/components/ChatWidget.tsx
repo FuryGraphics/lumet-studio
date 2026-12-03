@@ -129,7 +129,7 @@ export default function ChatWidget() {
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
         aria-controls="lc-chat"
-        className="lc-cta fixed bottom-5 right-5 z-[60] flex items-center gap-2 pl-4 pr-5 py-3 text-sm font-semibold text-white bg-[#004AAD] hover:bg-[#003A87] shadow-[0_10px_30px_rgba(29,78,216,0.35)] rounded-sm"
+        className="lc-cta fixed bottom-5 left-5 z-[60] flex items-center gap-2 pl-4 pr-5 py-3 text-sm font-semibold text-white bg-[#004AAD] hover:bg-[#003A87] shadow-[0_10px_30px_rgba(29,78,216,0.35)] rounded-sm"
       >
         {open ? (
           <>
@@ -159,7 +159,7 @@ export default function ChatWidget() {
           id="lc-chat"
           role="dialog"
           aria-label="Chat with Local Cascade"
-          className="fixed bottom-20 right-5 z-[60] w-[calc(100vw-2.5rem)] sm:w-[23rem] max-h-[min(32rem,calc(100vh-7rem))] flex flex-col bg-[#FAFAF9] border border-[#E5E5E5] shadow-[0_20px_60px_rgba(13,13,13,0.18)]"
+          className="fixed bottom-20 left-5 z-[60] w-[calc(100vw-2.5rem)] sm:w-[23rem] max-h-[min(32rem,calc(100vh-7rem))] flex flex-col bg-[#FAFAF9] border border-[#E5E5E5] shadow-[0_20px_60px_rgba(13,13,13,0.18)]"
         >
           {/* Head */}
           <div className="bg-[#0D0D0D] text-white p-4">
@@ -233,7 +233,6 @@ export default function ChatWidget() {
                   id="lc-chat-input"
                   ref={field}
                   type={current.type === "textarea" ? "text" : current.type}
-                  inputMode={current.type === "tel" ? "tel" : undefined}
                   value={draft}
                   disabled={status === "sending"}
                   onChange={e => setDraft(e.target.value)}

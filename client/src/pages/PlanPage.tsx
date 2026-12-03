@@ -2,14 +2,13 @@ import { Link, useParams } from "wouter";
 import PageShell, { Faq, Section } from "@/components/PageShell";
 import OfferCards from "@/components/OfferCards";
 import PageMeta from "@/components/PageMeta";
-import BookingWidget from "@/components/BookingWidget";
 import NotFound from "@/pages/NotFound";
 import { getPlan } from "@/data/plans";
 import { getService } from "@/data/services";
 
 /**
  * PlanPage - /plans/:slug. The plan: the price, who it suits, everything it
- * contains, and the form that starts it.
+ * contains, and how to start.
  *
  * The services it contains are linked rather than re-described, so the detail
  * lives on the service pages and this page stays about the offer.
@@ -58,10 +57,10 @@ function PlanContent({ slug }: { slug: string }) {
             </div>
             <div className="md:col-span-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
               <a
-                href="#book"
+                href="/#contact"
                 className="lc-cta inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold text-white bg-[#004AAD] hover:bg-[#003A87] rounded-sm"
               >
-                Book your call
+                Send a message
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path
                     d="M3 8H13M13 8L8 3M13 8L8 13"
@@ -181,22 +180,6 @@ function PlanContent({ slug }: { slug: string }) {
         </div>
       </Section>
 
-      <Section label="BOOK A CALL">
-        <div id="book" className="scroll-mt-24">
-          <h2
-            className="lc-display text-[#0D0D0D] mb-3"
-            style={{ fontSize: "clamp(1.5rem, 3.2vw, 2.5rem)" }}
-          >
-            Start with a call.
-          </h2>
-          <p className="lc-body mb-8 text-base md:text-lg text-[#525252] max-w-2xl">
-            Pick a time. We go through the practice, the cities you serve, and
-            what you want the site to say. Nothing is set up until you agree.
-          </p>
-          <BookingWidget />
-        </div>
-      </Section>
-
       <Section label="QUESTIONS">
         <Faq items={plan.faqs} />
       </Section>
@@ -216,10 +199,10 @@ function PlanContent({ slug }: { slug: string }) {
         </p>
         <div className="mt-8 md:mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <a
-            href="#book"
+            href="/#contact"
             className="lc-cta inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold text-white bg-[#004AAD] hover:bg-[#003A87] rounded-sm w-full sm:w-auto"
           >
-            Book your call
+            Send a message
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path
                 d="M3 8H13M13 8L8 3M13 8L8 13"
@@ -230,10 +213,10 @@ function PlanContent({ slug }: { slug: string }) {
             </svg>
           </a>
           <a
-            href="#book"
+            href="/#contact"
             className="lc-link text-base font-medium text-[#A3A3A3] hover:text-white"
           >
-            Book a call
+            Questions first? Talk to us
           </a>
         </div>
       </Section>

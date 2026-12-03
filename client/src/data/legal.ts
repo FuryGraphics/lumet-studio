@@ -8,12 +8,17 @@ import { CONTACT_EMAIL, SITE_DESCRIPTION } from "@/data/site";
  * ever added, the privacy page has to say so. LAST_UPDATED is shown to
  * visitors; move it whenever the wording changes.
  */
-export const LAST_UPDATED = "9 November 2026";
+export const LAST_UPDATED = "December 2, 2026";
+
+export type LegalLink = { label: string; href: string };
+
+/** A paragraph with text and links mixed in. */
+export type LegalRich = { parts: (string | LegalLink)[] };
 
 export type LegalSection = {
   heading: string;
-  /** Paragraphs; a nested array renders as a bulleted list. */
-  body: (string | string[])[];
+  /** Paragraphs; a nested array of strings renders as a bulleted list. */
+  body: (string | string[] | LegalRich)[];
 };
 
 export const privacy: LegalSection[] = [
@@ -27,13 +32,23 @@ export const privacy: LegalSection[] = [
   {
     heading: "What we collect",
     body: [
-      "Information you send us. When you fill in the contact form, use the chat widget, book a call, or submit one of our lead forms on Facebook or Instagram, we receive what you type: your name, email address, phone number, business name, what your business does and where, your preferred time for a call, and which plan interests you.",
+      "Information you send us. When you fill in a form on this site or answer the on-site questions, we receive what you type: your name, email address, firm name, what the practice is and which cities it serves, your preferred time for a call, and which plan interests you. Those forms and questions do not ask for a mobile number.",
       "Lead forms on Facebook and Instagram. If you submit one of our forms there, Meta passes us the answers you gave and the contact details Meta filled in for you from your profile. Meta also handles that information under its own privacy policy, and you can review or delete your submissions in your Meta account settings.",
       "Link tags. If you reach our booking page through a link that carries campaign tags (utm_source and similar), those tags arrive with your enquiry so we know which link you came from.",
-      "Booking a call. Our call booking form is an embedded scheduling tool. What you enter there, including the time you pick, reaches us through that provider.",
+      "Booking a call. The call request form asks for your name, email, firm name, a preferred time, which plan interests you, and the practice and cities. It does not ask for a phone number.",
       "Payment information. We take no card or bank details on this website. Billing is arranged with you directly once you decide to go ahead.",
       "Information for running your service. If you become a customer, we hold what we need to do the work: business details, access you grant us to your Google Business Profile or website, photos and content you give us, and the reviews and ranking reports the service produces.",
       "Technical information. Our hosting provider records standard server logs, including IP addresses and which pages were requested, to serve the site and keep it secure.",
+    ],
+  },
+  {
+    heading: "Text messages",
+    body: [
+      "Text messages are optional. We collect them only through the GoHighLevel chat widget on this site, and only when you opt in.",
+      "What we collect for text messages. When you opt in through that chat widget, we collect your mobile number, your name, the message content, and records of your opt-in and opt-out.",
+      "How we use it. We use this information to reply to your inquiries, to send service updates, and, with your consent, to send marketing and promotional messages.",
+      "You can reply STOP to opt out at any time. Reply HELP for help.",
+      "Mobile information and SMS opt-in consent will not be shared with third parties or affiliates for marketing purposes.",
     ],
   },
   {
@@ -49,8 +64,8 @@ export const privacy: LegalSection[] = [
     body: [
       "We use a small number of providers to run the business. Each receives only what it needs:",
       [
-        "Formspree, which delivers form and chat submissions to our inbox",
-        "The scheduling platform behind our call booking form",
+        "Formspree, which delivers form submissions to our inbox",
+        "GoHighLevel, which runs the chat widget on this site. If you use that widget, it stores what you type there, including a mobile number and opt-in and opt-out records when you agree to texts, so we can reply and send the messages you agreed to",
         "Vercel, which hosts this website",
         "Google, which serves the fonts this site uses, and which operates Google Business Profile",
         "Meta, which hosts the lead forms we run on Facebook and Instagram and passes us their answers",
@@ -63,7 +78,7 @@ export const privacy: LegalSection[] = [
     heading: "Why we use it",
     body: [
       "To answer your enquiry and arrange a call. To provide, support, and improve the services you buy. To take payment and keep accounting records. To meet legal obligations.",
-      "We contact you about your enquiry or your service. We do not add you to a marketing list without asking.",
+      "We contact you about your enquiry or your service. We do not add you to a marketing list, or send marketing text messages, without asking.",
     ],
   },
   {
@@ -77,8 +92,9 @@ export const privacy: LegalSection[] = [
     heading: "Your choices",
     body: [
       `You can ask us for a copy of what we hold about you, ask us to correct it, or ask us to delete it. Email ${CONTACT_EMAIL} and we will respond within 30 days.`,
-      "If you are in California, you have the right to know what we collect, to ask for deletion, and not to be discriminated against for asking. We do not sell personal information, so there is nothing to opt out of.",
+      "If you are in California, you have the right to know what we collect, to ask for deletion, and not to be discriminated against for asking. We do not sell personal information.",
       "You can tell us to stop emailing you at any time, and we will.",
+      "You can reply STOP to opt out of text messages at any time. Reply HELP for help.",
     ],
   },
   {
@@ -157,7 +173,7 @@ export const terms: LegalSection[] = [
   {
     heading: "Third-party platforms",
     body: [
-      "Parts of the service depend on platforms we do not control, including Google, the listings platform behind the Google Business Profile work, and the scheduling platform behind our booking form. Your use of them is subject to their own terms.",
+      "Parts of the service depend on platforms we do not control, including Google, the listings platform behind the Google Business Profile work, and the provider behind the chat widget. Your use of them is subject to their own terms.",
       "We are not responsible for their decisions, such as a Google Business Profile being suspended or a listing being rejected, though we will help you sort it out.",
     ],
   },
@@ -178,6 +194,26 @@ export const terms: LegalSection[] = [
     heading: "Ending the service",
     body: [
       "You can cancel at any time, as set out above. We may end a service for non-payment, for abusive behaviour, or for use that breaches these terms, and we will tell you why.",
+    ],
+  },
+  {
+    heading: "SMS/Text Messaging Terms",
+    body: [
+      "The text message program name is Local Cascade LLC.",
+      "Message types are marketing and promotional messages and service updates.",
+      "Message frequency varies.",
+      "Msg & data rates may apply.",
+      "Reply STOP to opt out, HELP for help.",
+      `For support, email ${CONTACT_EMAIL}.`,
+      "Consent to receive texts is not a condition of purchase.",
+      "Carriers are not liable for delayed or undelivered messages.",
+      {
+        parts: [
+          "How we handle mobile numbers and text messages is in our ",
+          { label: "privacy policy", href: "/privacy" },
+          ".",
+        ],
+      },
     ],
   },
   {

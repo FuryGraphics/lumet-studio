@@ -109,25 +109,6 @@ export default function HeroForm() {
         </div>
 
         <div className="border-t border-[#E5E5E5] py-4">
-          <label htmlFor="hero-phone" className={labelClass}>
-            Phone
-          </label>
-          <input
-            id="hero-phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            className={field}
-            placeholder="(555) 123-4567"
-          />
-          <ValidationError
-            field="phone"
-            errors={state.errors}
-            className="mt-2 block text-sm text-red-600"
-          />
-        </div>
-
-        <div className="border-t border-[#E5E5E5] py-4">
           <label htmlFor="hero-message" className={labelClass}>
             Message
           </label>

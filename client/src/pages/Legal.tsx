@@ -1,6 +1,12 @@
 import PageShell from "@/components/PageShell";
 import { CONTACT_EMAIL } from "@/data/contact";
-import { LAST_UPDATED, privacy, terms, type LegalSection } from "@/data/legal";
+import {
+  LAST_UPDATED,
+  privacy,
+  terms,
+  type LegalRich,
+  type LegalSection,
+} from "@/data/legal";
 import PageMeta from "@/components/PageMeta";
 
 /**
@@ -79,6 +85,25 @@ function LegalPage({
                         </li>
                       ))}
                     </ul>
+                  ) : isRich(part) ? (
+                    <p
+                      key={j}
+                      className="lc-body mt-4 text-base md:text-lg text-[#525252]"
+                    >
+                      {part.parts.map((bit, k) =>
+                        typeof bit === "string" ? (
+                          bit
+                        ) : (
+                          <a
+                            key={k}
+                            href={bit.href}
+                            className="lc-link font-medium text-[#004AAD]"
+                          >
+                            {bit.label}
+                          </a>
+                        )
+                      )}
+                    </p>
                   ) : (
                     <p
                       key={j}
@@ -109,6 +134,10 @@ function LegalPage({
     </PageShell>
     </>
   );
+}
+
+function isRich(part: LegalSection["body"][number]): part is LegalRich {
+  return typeof part === "object" && !Array.isArray(part);
 }
 
 function slug(heading: string) {

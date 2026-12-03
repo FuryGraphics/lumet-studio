@@ -15,7 +15,6 @@ import { CONTACT_EMAIL, FORMSPREE_ID } from "@/data/contact";
 const EMPTY_FORM = {
   name: "",
   email: "",
-  phone: "",
   business: "",
   message: "",
 };
@@ -174,44 +173,23 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Phone + Business row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-0">
-                <div className="border-b border-[#E5E5E5] sm:border-r sm:border-[#E5E5E5] p-4 md:p-6">
-                  <label className="font-mono-label text-[#737373] block mb-2 md:mb-3">
-                    PHONE
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={form.phone}
-                    onChange={handleChange("phone")}
-                    className="w-full bg-transparent text-base md:text-lg text-[#0D0D0D] focus:outline-none placeholder:text-[#D4D4D4]"
-                    placeholder="(555) 123-4567"
-                  />
-                  <ValidationError
-                    field="phone"
-                    errors={state.errors}
-                    className="mt-2 text-sm text-red-600"
-                  />
-                </div>
-                <div className="border-b border-[#E5E5E5] p-4 md:p-6">
-                  <label className="font-mono-label text-[#737373] block mb-2 md:mb-3">
-                    FIRM NAME
-                  </label>
-                  <input
-                    type="text"
-                    name="business"
-                    value={form.business}
-                    onChange={handleChange("business")}
-                    className="w-full bg-transparent text-base md:text-lg text-[#0D0D0D] focus:outline-none placeholder:text-[#D4D4D4]"
-                    placeholder="Example Law, LLC"
-                  />
-                  <ValidationError
-                    field="business"
-                    errors={state.errors}
-                    className="mt-2 text-sm text-red-600"
-                  />
-                </div>
+              <div className="border-b border-[#E5E5E5] p-4 md:p-6">
+                <label className="font-mono-label text-[#737373] block mb-2 md:mb-3">
+                  FIRM NAME
+                </label>
+                <input
+                  type="text"
+                  name="business"
+                  value={form.business}
+                  onChange={handleChange("business")}
+                  className="w-full bg-transparent text-base md:text-lg text-[#0D0D0D] focus:outline-none placeholder:text-[#D4D4D4]"
+                  placeholder="Example Law, LLC"
+                />
+                <ValidationError
+                  field="business"
+                  errors={state.errors}
+                  className="mt-2 text-sm text-red-600"
+                />
               </div>
 
               {/* Message */}
