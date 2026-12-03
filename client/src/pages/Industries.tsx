@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import PageShell, { CtaBand, Section } from "@/components/PageShell";
 import PageMeta from "@/components/PageMeta";
 import { industries } from "@/data/industries";
@@ -50,6 +51,17 @@ export default function Industries() {
             Tell us what the firm handles
           </a>
           . If it is a US law firm, we can write the pages for that practice.
+        </p>
+        <p className="lc-body mt-6 text-base text-[#525252] max-w-2xl">
+          Related reading:{" "}
+          <Link
+            href="/blog/practice-area-page-questions"
+            className="lc-link font-medium text-[#004AAD]"
+          >
+            How to write a practice-area page that answers the questions people
+            actually have
+          </Link>
+          .
         </p>
       </Section>
 

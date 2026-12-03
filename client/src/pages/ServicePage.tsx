@@ -6,7 +6,7 @@ import { getService, services } from "@/data/services";
 
 /**
  * ServicePage - /services/:slug. One template, content from data/services.
- * Order: problem → what's included → how it works → FAQ → other services → CTA.
+ * Order: problem → what's included → how it works → FAQ → other services → related reading → CTA.
  */
 export default function ServicePage() {
   const { slug } = useParams<{ slug: string }>();
@@ -134,11 +134,28 @@ function ServiceContent({ slug }: { slug: string }) {
                 {o.title} →
               </h3>
             </Link>
-          ))}
-        </div>
-      </Section>
+            ))}
+          </div>
+          {service.related && service.related.length > 0 ? (
+            <p className="lc-body mt-10 text-base md:text-lg text-[#525252] max-w-2xl">
+              Related reading:{" "}
+              {service.related.map((item, i) => (
+                <span key={item.href}>
+                  {i > 0 ? " " : null}
+                  <Link
+                    href={item.href}
+                    className="lc-link font-medium text-[#004AAD]"
+                  >
+                    {item.text}
+                  </Link>
+                  .
+                </span>
+              ))}
+            </p>
+          ) : null}
+        </Section>
 
-      <CtaBand />
+      <CtaBand omitPrice={service.slug === "local-seo-pack"} />
     </PageShell>
     </>
   );
