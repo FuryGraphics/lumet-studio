@@ -1,6 +1,7 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import OfferCards from "@/components/OfferCards";
 import { plan } from "@/data/plans";
+import { CHECKOUT_URL } from "@/data/site";
 
 /**
  * Pricing - the one plan, on warm paper. A single dark card against the
@@ -163,7 +164,7 @@ export default function Pricing() {
                 {/* CTA */}
                 <div className="mt-auto pt-8 md:pt-10">
                   <a
-                    href="https://buy.stripe.com/14A8wPaVv1hJbMN1b7cjS01"
+                    href={CHECKOUT_URL}
                     className="lc-cta inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-base font-semibold text-white bg-[#004AAD] hover:bg-[#003A87] rounded-sm"
                   >
                     Get started

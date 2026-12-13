@@ -4,6 +4,8 @@ import type { FAQPage, Organization, WithContext } from "schema-dts";
 export const SITE_NAME = "Local Cascade";
 export const SITE_URL = "https://www.localcascade.com";
 export const CONTACT_EMAIL = "akash@localcascade.com";
+/** Stripe payment link for the plan. Used by every "Get started" button. */
+export const CHECKOUT_URL = "https://buy.stripe.com/14A8wPaVv1hJbMN1b7cjS01";
 export const SITE_DESCRIPTION =
   "Local Cascade is a web agency that builds and looks after websites, local search, automated Google Business Profile management, client intake, review requests, and monthly blog posts for attorneys and law firms in the United States.";
 

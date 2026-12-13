@@ -1,7 +1,7 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import HeroForm from "@/components/HeroForm";
 import { PRICE } from "@/data/pricing";
-import { SITE_DESCRIPTION } from "@/data/site";
+import { CHECKOUT_URL, SITE_DESCRIPTION } from "@/data/site";
 
 /**
  * Hero - bold, tight display headline with positioning statement.
@@ -66,7 +66,21 @@ export default function Hero() {
               not a law firm, and it does not give legal advice.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+              <a
+                href={CHECKOUT_URL}
+                className="lc-cta inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold text-white bg-[#004AAD] hover:bg-[#003A87] rounded-sm"
+              >
+                Get started
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M3 8H13M13 8L8 3M13 8L8 13"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="square"
+                  />
+                </svg>
+              </a>
               <a
                 href="#system"
                 className="lc-link text-base font-medium text-[#404040] hover:text-[#0D0D0D] transition-colors"
