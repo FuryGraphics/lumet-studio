@@ -177,7 +177,6 @@ export default function Pricing() {
                       />
                     </svg>
                   </a>
-                  <StripeBuyButton className="mt-6 flex justify-center" />
                   <a
                     href="#contact"
                     className="lc-link block text-center text-sm font-medium text-[#A3A3A3] hover:text-white mt-4"
@@ -186,6 +185,25 @@ export default function Pricing() {
                   </a>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Pay online - Stripe's buy button, on paper beside a short note */}
+        <div className="grid grid-cols-12 gap-4 mt-6 md:mt-8">
+          <div className="col-span-12 md:col-span-2" />
+          <div className="col-span-12 md:col-span-10 lg:col-span-7">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border-t border-[#E5E5E5] pt-6 md:pt-8">
+              <div className="max-w-xs">
+                <span className="font-mono-label text-[#004AAD] block mb-2">
+                  PAY ONLINE
+                </span>
+                <p className="lc-body text-sm md:text-base text-[#525252]">
+                  Ready now? Subscribe by card through Stripe's secure
+                  checkout.
+                </p>
+              </div>
+              <StripeBuyButton className="shrink-0" />
             </div>
           </div>
         </div>
