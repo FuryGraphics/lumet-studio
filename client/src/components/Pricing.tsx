@@ -1,5 +1,6 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import OfferCards from "@/components/OfferCards";
+import StripeBuyButton from "@/components/StripeBuyButton";
 import { plan } from "@/data/plans";
 
 /**
@@ -176,6 +177,7 @@ export default function Pricing() {
                       />
                     </svg>
                   </a>
+                  <StripeBuyButton className="mt-6 flex justify-center" />
                   <a
                     href="#contact"
                     className="lc-link block text-center text-sm font-medium text-[#A3A3A3] hover:text-white mt-4"
