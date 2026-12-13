@@ -1,4 +1,3 @@
-import { Link } from "wouter";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import OfferCards from "@/components/OfferCards";
 import { plan } from "@/data/plans";
@@ -10,7 +9,7 @@ import { plan } from "@/data/plans";
  * screens.
  */
 /** The card's own summary of the plan; everything else (name, badge, price,
- *  blurb, link) comes from data/plans. */
+ *  blurb) comes from data/plans. */
 const features = [
   "Law firm website, with a page for each practice area",
   "Automated Google Business Profile management: name, hours, photos, posts, and the map pin",
@@ -163,11 +162,11 @@ export default function Pricing() {
 
                 {/* CTA */}
                 <div className="mt-auto pt-8 md:pt-10">
-                  <Link
-                    href={`/plans/${plan.slug}`}
+                  <a
+                    href="https://buy.stripe.com/fZucN5bZz9OfaIJaLHcjS00"
                     className="lc-cta inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-base font-semibold text-white bg-[#004AAD] hover:bg-[#003A87] rounded-sm"
                   >
-                    See the plan
+                    Get started
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                       <path
                         d="M3 8H13M13 8L8 3M13 8L8 13"
@@ -176,7 +175,7 @@ export default function Pricing() {
                         strokeLinecap="square"
                       />
                     </svg>
-                  </Link>
+                  </a>
                   <a
                     href="#contact"
                     className="lc-link block text-center text-sm font-medium text-[#A3A3A3] hover:text-white mt-4"
@@ -186,9 +185,6 @@ export default function Pricing() {
                 </div>
               </div>
             </div>
-            <p className="font-mono-label text-[#A3A3A3] mt-6">
-              NO CREDIT CARD REQUIRED TO GET STARTED
-            </p>
           </div>
         </div>
       </div>
