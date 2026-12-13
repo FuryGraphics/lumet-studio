@@ -1,6 +1,5 @@
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import OfferCards from "@/components/OfferCards";
-import StripeBuyButton from "@/components/StripeBuyButton";
 import { plan } from "@/data/plans";
 
 /**
@@ -164,7 +163,7 @@ export default function Pricing() {
                 {/* CTA */}
                 <div className="mt-auto pt-8 md:pt-10">
                   <a
-                    href="https://buy.stripe.com/fZucN5bZz9OfaIJaLHcjS00"
+                    href="https://buy.stripe.com/14A8wPaVv1hJbMN1b7cjS01"
                     className="lc-cta inline-flex items-center justify-center gap-2 w-full px-6 py-4 text-base font-semibold text-white bg-[#004AAD] hover:bg-[#003A87] rounded-sm"
                   >
                     Get started
@@ -185,25 +184,6 @@ export default function Pricing() {
                   </a>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Pay online - Stripe's buy button, on paper beside a short note */}
-        <div className="grid grid-cols-12 gap-4 mt-6 md:mt-8">
-          <div className="col-span-12 md:col-span-2" />
-          <div className="col-span-12 md:col-span-10 lg:col-span-7">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border-t border-[#E5E5E5] pt-6 md:pt-8">
-              <div className="max-w-xs">
-                <span className="font-mono-label text-[#004AAD] block mb-2">
-                  PAY ONLINE
-                </span>
-                <p className="lc-body text-sm md:text-base text-[#525252]">
-                  Ready now? Subscribe by card through Stripe's secure
-                  checkout.
-                </p>
-              </div>
-              <StripeBuyButton className="shrink-0" />
             </div>
           </div>
         </div>
