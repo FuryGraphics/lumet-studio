@@ -99,16 +99,16 @@ export default function Contact() {
 
         <div className="grid grid-cols-12 gap-4 lg:gap-12">
           {/* Left - headline */}
-          <div className="col-span-12 md:col-span-2 lg:col-span-4 mb-6 md:mb-0">
+          <div className="col-span-12 lg:col-span-4 mb-6 md:mb-0">
             <h2
               className="lc-display text-[#0D0D0D]"
-              style={{ fontSize: "clamp(1.75rem, 5vw, 3.75rem)" }}
+              style={{ fontSize: "clamp(1.75rem, 4.2vw, 3.75rem)" }}
             >
               Tell us about
               <br />
-              your
-              <br />
-              <span className="text-[#004AAD]">firm.</span>
+              <span className="whitespace-nowrap">
+                your <span className="text-[#004AAD]">firm.</span>
+              </span>
             </h2>
             <p className="lc-body mt-6 md:mt-8 text-base md:text-lg text-[#525252] max-w-md">
               Practice areas, the cities you serve, and how people reach you
@@ -129,7 +129,7 @@ export default function Contact() {
           </div>
 
           {/* Right - form, editorial style */}
-          <div className="col-span-12 md:col-span-10 lg:col-span-7 lg:col-start-6">
+          <div className="col-span-12 lg:col-span-7 lg:col-start-6">
             <form onSubmit={handleSubmit} className="space-y-0">
               {/* Name + Email row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border-t border-[#E5E5E5]">
