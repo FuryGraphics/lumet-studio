@@ -104,6 +104,10 @@ export const services: Service[] = [
         href: "/blog/practice-area-page-questions",
         text: "How to write a practice-area page that answers the questions people actually have",
       },
+      {
+        href: "/blog/calm-intake-form-fields",
+        text: "A calm intake form: the fields that help and the ones that get in the way",
+      },
     ],
   },
   {
@@ -365,6 +369,12 @@ export const services: Service[] = [
       {
         q: "Can it discuss fees or results?",
         a: "Only if you wrote that language and approved it. By default it does not quote a fee and it does not talk about outcomes.",
+      },
+    ],
+    related: [
+      {
+        href: "/blog/calm-intake-form-fields",
+        text: "A calm intake form: the fields that help and the ones that get in the way",
       },
     ],
   },
